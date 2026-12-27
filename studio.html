@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>One Golden Day — studio</title>
+<meta name="claude:search" content="A black and gold wedding studio website with Home, Gallery, About and Contact pages. The one-screen home shows the studio name beside two columns of moving photos.">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@300;500&family=Cormorant+Garamond:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#03050a;--ink:#eef3fb;--gold:#7fb2ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:radial-gradient(80% 60% at 85% 10%,#12306699,transparent 70%),radial-gradient(70% 50% at 0 100%,#0b1f4a,transparent 70%),var(--bg);color:var(--ink);font:300 1.05rem/1.8 Jost,sans-serif;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}
+h1,h2,.logo{font-family:Italiana,serif;font-weight:400;line-height:1.05}
+h1{font-size:clamp(3.2rem,8vw,7.5rem)}
+h2{font-size:clamp(2.4rem,6vw,4rem);margin-bottom:1.5rem}
+nav{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between;align-items:center;padding:1rem 5vw}
+.logo{display:flex;align-items:center;gap:.7rem;font-size:1.4rem}
+.logo b{width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-weight:400}
+nav ul{display:flex;gap:1.8rem;list-style:none}
+nav ul a{padding-bottom:4px;border-bottom:1px solid transparent}
+nav ul a:hover,nav ul a[aria-current]{color:var(--gold);border-color:var(--gold)}
+main{flex:1;min-height:0}
+.view{display:none;height:100%;overflow:auto;padding:1rem 5vw 2rem;animation:in .7s}
+.view.on{display:block}
+@keyframes in{from{opacity:0;translate:0 20px}}
+#home.on{display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:center;overflow:hidden;padding-block:0}
+#home p{max-width:30rem;margin:1.2rem 0 2rem;opacity:.85}
+.kicker{color:var(--gold);letter-spacing:.3em;text-transform:uppercase;font-size:.8rem}
+.btn{display:inline-block;background:var(--gold);color:#04101f;font-weight:500;padding:.8rem 2rem;border-radius:99px}
+.reel{height:100%;display:grid;grid-template-columns:1fr 1fr;gap:1rem;overflow:hidden;mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.col{display:flex;flex-direction:column;animation:up 24s linear infinite;height:max-content}
+.col+.col{animation-direction:reverse}
+.col img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 8px 8px;margin-bottom:1rem;display:block}
+@keyframes up{to{transform:translateY(-50%)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem}
+.grid img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;display:block;transition:scale .5s}
+.grid img:hover{scale:1.04}
+.narrow{max-width:40rem;margin:6vh auto;text-align:center}
+.narrow .btn{margin:1.5rem .3rem 0}
+@media(max-width:700px){nav ul{gap:1.1rem}#home.on{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:1rem}#home p{margin:.6rem 0 1rem}h1{font-size:3rem}}
+@media(prefers-reduced-motion:reduce){.col,.view{animation:none}}
+.tabs{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.5rem}
+.tabs button{font:300 .95rem Jost,sans-serif;color:var(--ink);background:none;border:1px solid #7fb2ff66;border-radius:99px;padding:.4rem 1.3rem;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--gold);color:#04101f;font-weight:500}
+figure{animation:in .6s}
+figcaption{font-size:.85rem;color:var(--gold);margin-top:.3rem}
+#cam{position:fixed;inset:0;z-index:20;overflow-y:auto;background:#030305;scrollbar-width:none}
+#cam .run{height:320%}
+#cam .stage{position:sticky;top:0;height:31.25%;overflow:hidden}
+#cam img{position:absolute;left:50%;top:50%;width:max(100vw,min(150vh,190vw));translate:-50% -50%;transform-origin:49% 49%}
+#cam i{position:absolute;inset:0;mix-blend-mode:color;opacity:0}
+#cam p,#cam button{position:absolute;left:50%;translate:-50%;white-space:nowrap;color:#f3eee6;font:300 1rem Jost,sans-serif}
+#cam p{bottom:13%}
+#cam button{bottom:4%;background:#0008;border:1px solid #fff5;border-radius:99px;padding:.3rem 1.2rem;cursor:pointer}
+.btn{margin:0 .4rem .6rem 0;letter-spacing:.08em;font-size:.9rem}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--gold)}
+.btn.alt:hover{background:var(--gold);color:#04101f}
+#home.on{display:block;overflow-y:auto;padding:0}
+.hero{height:100%;display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:center;padding:0 5vw}
+.hero .reel{min-height:0}
+.phil{position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;padding:4rem 7vw;text-align:center;background:#faf9f5;color:#2e2d2b}
+.phil span{font-size:.8rem;letter-spacing:.3em;text-transform:uppercase;color:#6f6d69}
+.phil blockquote{font:italic clamp(1.8rem,4.4vw,3.6rem)/1.35 'Cormorant Garamond',Georgia,serif;max-width:24em}
+.phil a{letter-spacing:.2em;text-transform:uppercase;font-size:.9rem;border-bottom:1px solid;padding-bottom:.4rem;margin-top:-1rem}
+.phil i{position:absolute;border-radius:50%;pointer-events:none;opacity:0;translate:-50% -50%}
+.phil .dot{width:10px;height:10px;background:#1c1b1a}
+.phil .ring{width:60px;height:60px;border:1px solid #bbb;transition:left .25s ease-out,top .25s ease-out}
+@media(max-width:700px){.hero{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:1rem}}
+/* one palette everywhere: navy, off-white, one blue */
+.phil{background:var(--bg);color:var(--ink);border-top:1px solid #7fb2ff33}
+.phil span{color:var(--gold)}
+.phil .dot{background:var(--gold)}
+.phil .ring{border-color:#7fb2ff66}
+.nocursor,.nocursor *{cursor:none!important}
+.cur{position:fixed;z-index:50;border-radius:50%;pointer-events:none;opacity:0;translate:-50% -50%}
+.cur.dot{width:9px;height:9px;background:var(--gold)}
+.cur.ring{width:44px;height:44px;border:1px solid #7fb2ff99;transition:left .18s ease-out,top .18s ease-out,width .2s,height .2s}
+.cur.ring.big{width:64px;height:64px;background:#7fb2ff1f}
+.phil blockquote b{display:inline-block;font-weight:inherit;opacity:0;translate:0 24px;filter:blur(6px);transition-property:opacity,translate,filter;transition-duration:.45s}
+.phil>span,.phil a{opacity:0;transition:opacity .45s}
+.phil>span:last-of-type,.phil a{transition-delay:.8s}
+.phil.seen blockquote b{opacity:1;translate:0;filter:none}
+.phil.seen>span,.phil.seen a{opacity:1}
+@media(prefers-reduced-motion:reduce){.phil blockquote b,.phil>span,.phil a{opacity:1;translate:0;filter:none;transition:none}}
+nav{position:relative;z-index:10}
+#burger{display:none;width:44px;height:40px;background:none;border:1px solid #7fb2ff55;border-radius:10px;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+#burger i{width:20px;height:2px;background:var(--ink);transition:transform .3s,opacity .3s}
+@media(max-width:800px){
+#burger{display:flex}
+nav ul{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:center;gap:1.2rem;padding:1.5rem;background:#03050af5;border-bottom:1px solid #7fb2ff44;visibility:hidden;opacity:0;translate:0 -10px;transition:opacity .3s,translate .3s,visibility .3s}
+nav.open ul{visibility:visible;opacity:1;translate:0}
+nav.open #burger i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+nav.open #burger i:nth-child(2){opacity:0}
+nav.open #burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+}
+.focus{padding:6rem 7vw;border-top:1px solid #7fb2ff33}
+.focus h2{font-size:clamp(2.4rem,5.5vw,4.8rem);margin:1rem 0 4rem}
+.focus article{display:grid;grid-template-columns:1.2fr 1fr;gap:6vw;align-items:center;margin-bottom:6rem;opacity:0;translate:0 40px;transition:opacity .7s,translate .7s}
+.focus article.seen{opacity:1;translate:0}
+.focus article:nth-of-type(even) img{order:2}
+.focus img{width:100%;aspect-ratio:5/3;object-fit:cover;display:block}
+.focus i{font:italic 2rem 'Cormorant Garamond',serif;color:var(--gold)}
+.focus h3{font:400 clamp(2rem,3.6vw,3rem)/1.2 Italiana,serif;margin:.3rem 0 .8rem}
+.focus article span{display:block;letter-spacing:.15em;text-transform:uppercase;font-size:.85rem}
+.focus p{margin:1rem 0 2rem;opacity:.75;max-width:32rem}
+.focus a{letter-spacing:.2em;text-transform:uppercase;font-size:.85rem;border-bottom:1px solid var(--gold);padding-bottom:.4rem}
+@media(max-width:800px){.focus article{grid-template-columns:1fr;gap:1.5rem}.focus article:nth-of-type(even) img{order:0}}
+.split b.w{display:inline-block;font-weight:inherit;opacity:0;translate:0 24px;filter:blur(6px);transition-property:opacity,translate,filter;transition-duration:.45s}
+.split.seen b.w{opacity:1;translate:0;filter:none}
+.waiting .hero h1,.waiting .hero p,.waiting .hero .kicker{opacity:0}
+@media(prefers-reduced-motion:reduce){.split b.w{opacity:1;translate:0;filter:none;transition:none}}
+.works{padding:6rem 7vw;border-top:1px solid #7fb2ff33}
+.works header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem;margin-bottom:3rem}
+.works h2{margin:0}
+.works>div{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.works figure{position:relative;overflow:hidden}
+.works img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;transition:scale .6s}
+.works figure:hover img{scale:1.06}
+.works figcaption{position:absolute;top:14px;left:14px;margin:0;padding:0 .6rem;border-radius:99px;background:#03050a99;color:var(--ink);font-size:.7rem}
+@media(max-width:700px){.works>div{grid-template-columns:1fr 1fr;gap:10px}}
+.notes{min-height:80%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;padding:6rem 7vw;text-align:center;border-top:1px solid #7fb2ff33}
+.notes blockquote{font:italic clamp(1.5rem,3vw,2.5rem)/1.5 'Cormorant Garamond',serif;max-width:30em;min-height:4.5em;display:grid;place-items:center}
+.notes cite{font-style:normal;letter-spacing:.15em;text-transform:uppercase;font-size:.85rem;color:var(--gold)}
+.dots{display:flex;gap:10px}
+.dots button{width:9px;height:9px;padding:0;border:0;border-radius:99px;background:#7fb2ff55;cursor:pointer;transition:width .3s}
+.dots button[aria-current="true"]{width:30px;background:var(--gold)}
+.cta{min-height:80%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;padding:6rem 7vw;text-align:center;border-top:1px solid #7fb2ff33}
+.cta h2{font-size:clamp(2.4rem,5.5vw,4.6rem);margin:0;max-width:20em}
+.cta p{max-width:34em;opacity:.75}
+.cta .btn{margin-top:1rem;border-radius:2px;padding:1rem 3rem}
+footer{display:grid;grid-template-columns:2fr 1fr 1fr 1.3fr;gap:3rem;padding:5rem 7vw 2rem;background:#010206;border-top:1px solid #7fb2ff44;text-align:left}
+footer h3{font:400 2.4rem Italiana,serif;margin-bottom:.8rem}
+footer h4{font-weight:500;font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+footer a,footer p{display:block;opacity:.75;margin-bottom:.4rem}
+footer a:hover{opacity:1;color:var(--gold)}
+footer .brand p{max-width:22rem}
+footer .base{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;border-top:1px solid #7fb2ff22;padding-top:1.5rem;opacity:.7}
+footer .totop{font:inherit;font-size:.85rem;color:inherit;background:none;border:0;cursor:pointer}
+.view:not(#home) footer{margin:5rem -5vw -2rem}
+@media(max-width:800px){footer{grid-template-columns:1fr 1fr;gap:2rem}footer .brand{grid-column:1/-1}}
+.packs{padding:6rem 7vw;border-top:1px solid #7fb2ff33;text-align:center}
+.packs h2{margin:1rem 0 3rem}
+.packs>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;max-width:1100px;margin:auto}
+.packs article{display:flex;flex-direction:column;align-items:center;padding:2.5rem 1.5rem;border:1px solid #7fb2ff33;border-radius:4px;background:#0a1222;transition:translate .3s}
+.packs article:hover{translate:0 -8px}
+.packs .top{border-color:var(--gold);background:#0f1c38}
+.packs h3{font:400 2.2rem Italiana,serif}
+.packs b{font-weight:500;color:var(--gold);margin-bottom:1.5rem}
+.packs ul{list-style:none;flex:1;width:100%;margin-bottom:2rem}
+.packs li{padding:.55rem 0;border-bottom:1px solid #7fb2ff22}
+.packs .btn{margin:0}
+.about{display:grid;grid-template-columns:1fr 1.3fr;gap:7vw;align-items:center;max-width:1200px;margin:auto;padding:2rem 0}
+.about figure{position:relative}
+.about img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px}
+.about figcaption{position:absolute;right:-2rem;bottom:-2rem;margin:0;padding:1.1rem 1.6rem;border-radius:16px;background:#0f1c38;border:1px solid #7fb2ff55;box-shadow:0 18px 40px #000a;font:italic 1.3rem 'Cormorant Garamond',serif;color:var(--ink)}
+.about small{display:block;font:500 .7rem Jost,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}
+.about h2{font-size:clamp(2.4rem,4.6vw,4.2rem);margin:1rem 0 2rem}
+.about em{font-family:'Cormorant Garamond',serif;color:var(--gold)}
+.about p{opacity:.85;margin-bottom:1.5rem}
+@media(max-width:800px){.about{grid-template-columns:1fr;gap:4rem}.about figcaption{right:.8rem}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;max-width:1200px;margin:6rem auto;padding:3rem 1rem;text-align:center;background:#0a1222;border:1px solid #7fb2ff33;border-radius:12px;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase}
+.stats b{display:block;font:400 3rem/1.2 Italiana,serif;letter-spacing:0;color:var(--gold)}
+.pillars{max-width:1200px;margin:auto}
+.pillars h2{margin:.8rem 0 2.5rem}
+.pillars>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem}
+.pillars article{padding:2.2rem;background:#0a1222;border:1px solid #7fb2ff33;border-radius:12px;transition:translate .3s,border-color .3s}
+.pillars article:hover{translate:0 -8px;border-color:var(--gold)}
+.pillars i{font:italic 1.3rem 'Cormorant Garamond',serif;color:var(--gold)}
+.pillars h3{font:400 1.7rem Italiana,serif;margin:1.2rem 0 .8rem}
+.pillars p{opacity:.75;font-size:.95rem}
+.pillars small{display:block;margin-top:1.8rem;padding-top:1.2rem;border-top:1px solid #7fb2ff22;text-align:right;letter-spacing:.2em;text-transform:uppercase;font-size:.65rem;opacity:.6}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}}
+.contact{display:grid;grid-template-columns:1fr 1.6fr;gap:3rem 4rem;max-width:1200px;margin:auto;padding:1rem 0;align-items:start}
+.contact header{grid-column:1/-1}
+.contact h2{font-size:clamp(2.6rem,5.5vw,4.6rem);margin:.8rem 0 0}
+.contact em{font-family:'Cormorant Garamond',serif;color:var(--gold)}
+.contact aside{padding:2.2rem;background:#0a1222;border:1px solid #7fb2ff33;border-radius:8px}
+.contact aside h3{font:400 1.8rem Italiana,serif;margin-bottom:.8rem}
+.contact aside a{display:block;margin-bottom:.4rem}
+.contact aside p{opacity:.75}
+.contact hr{border:0;border-top:1px solid #7fb2ff33;margin:1.5rem 0}
+#ask{display:grid;grid-template-columns:1fr 1fr;gap:1.8rem}
+#ask .wide{grid-column:1/-1}
+#ask fieldset{border:0;display:flex;flex-wrap:wrap;gap:.7rem}
+#ask legend,#ask>label{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}
+#ask legend{margin-bottom:.8rem}
+#ask fieldset input{position:absolute;opacity:0}
+#ask fieldset span{display:block;padding:.45rem 1.2rem;border:1px solid #7fb2ff55;border-radius:3px;cursor:pointer}
+#ask input:checked+span{background:var(--gold);color:#04101f}
+#ask fieldset input:focus-visible+span{outline:2px solid var(--ink)}
+#ask>label input,#ask textarea{display:block;width:100%;margin-top:.4rem;padding:.6rem 0;background:none;border:0;border-bottom:1px solid #7fb2ff55;color:var(--ink);font:300 1rem Jost,sans-serif;resize:vertical}
+#ask>label input:focus,#ask textarea:focus{outline:0;border-bottom-color:var(--gold)}
+#ask .btn{border:0;border-radius:3px;font-family:Jost,sans-serif;padding:1rem;cursor:pointer;margin:0}
+.nocursor #ask input:not([type=radio]),.nocursor #ask textarea{cursor:text!important}
+@media(max-width:800px){.contact{grid-template-columns:1fr}#ask{grid-template-columns:1fr}}
+.map{grid-column:1/-1;margin-top:2rem}
+.map h3{font:400 2rem Italiana,serif;margin-bottom:1rem}
+.map .frame{height:360px;border:1px solid #7fb2ff33;border-radius:8px;overflow:hidden;background:#0a1222;margin-bottom:1rem}
+.map iframe{width:100%;height:100%;border:0;filter:invert(.9) hue-rotate(180deg) saturate(.8)}
+.map a{color:var(--gold)}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><a class="logo" href="#home"><b>G</b>One Golden Day</a>
+  <button id="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+  <ul><li><a href="#home">Home</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#packages">Packages</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+<main>
+  <section class="view" id="home">
+    <div class="hero">
+    <div><span class="kicker">Wedding photography</span><h1>One Golden Day</h1><p>We photograph the quiet looks, the happy tears and the last dance, so your day stays with you for a lifetime.</p><a class="btn" href="#gallery">EXPLORE ARCHIVE</a> <a class="btn alt" href="#contact">REQUEST DATES</a></div>
+    <div class="reel" aria-hidden="true"><div class="col"></div><div class="col"></div></div>
+    </div>
+    <div class="phil"><span>Our philosophy</span><blockquote>“Nothing here is staged. We stay close, stay quiet and wait for the real moment, then make sure you can always come back to it.”</blockquote><span>Curious about the people behind the lens?</span><a href="#about">Read our full story →</a></div>
+    <div class="focus"><span class="kicker">Core focus fields</span><h2>Keeping your own<br>chapters, your way.</h2></div>
+    <div class="works"><header><h2>The Selected Works</h2><span class="kicker">Curated chronicles 2025 - 2026</span></header><div></div></div>
+    <div class="packs"><span class="kicker">Investment</span><h2>Our packages</h2><div>
+      <article><h3>Essential</h3><b>Price on request</b><ul><li>4 hours of coverage</li><li>1 photographer</li><li>150 edited photos</li><li>Online gallery</li></ul><a class="btn alt" href="#contact">REQUEST DATES</a></article>
+      <article class="top"><h3>Signature</h3><b>Price on request</b><ul><li>8 hours of coverage</li><li>2 photographers</li><li>400 edited photos</li><li>Pre-shoot session</li><li>Printed album</li></ul><a class="btn" href="#contact">REQUEST DATES</a></article>
+      <article><h3>Heirloom</h3><b>Price on request</b><ul><li>Full day coverage</li><li>Photo and video team</li><li>Pre-shoot and homecoming</li><li>Two printed albums</li></ul><a class="btn alt" href="#contact">REQUEST DATES</a></article>
+    </div></div>
+    <div class="notes"><span class="kicker">Love notes</span><blockquote></blockquote><cite></cite><div class="dots"></div></div>
+    <div class="cta"><h2>Your day deserves to be remembered.</h2><p>We accept only a few weddings each season. If your date is coming closer, let’s talk.</p><a class="btn" href="#contact">BEGIN YOUR STORY</a></div>
+    <footer>
+      <div class="brand"><h3>One Golden Day</h3><p>Wedding photography that keeps the real moments, for the people who lived them.</p></div>
+      <div><h4>Explore</h4><a href="#home">Home</a><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+      <div><h4>Services</h4><p>Weddings</p><p>Pre-shoots</p><p>Homecomings</p><p>Events</p></div>
+      <div><h4>Get in touch</h4><a href="mailto:hello@example.com">hello@example.com</a><a href="tel:+94000000000">+94 00 000 0000</a><p>Sri Lanka</p></div>
+      <div class="base"><small>© 2026 One Golden Day. All rights reserved.</small><button type="button" class="totop">Back to top ↑</button></div>
+    </footer>
+  </section>
+  <section class="view" id="gallery"><h2>Gallery</h2><div class="tabs" role="group" aria-label="Categories"></div><div class="grid"></div></section>
+  <section class="view" id="about"><div class="about"><figure><img id="me" alt="The photographer behind the studio"><figcaption><small>Creative director</small>One Golden Day Studio</figcaption></figure><div><span class="kicker">Behind the lens</span><h2>A patient witness to <em>honest moments</em>.</h2><p>Started by <strong>Your Name</strong> with a simple belief: a wedding photograph should feel natural, never forced. One Golden Day treats every couple’s day as its own story.</p><p>We bring together careful composition and documentary honesty. We move gently through your celebration and keep what is real, without stopping its flow.</p></div></div>
+    <div class="stats"><div><b>00+</b>Years documenting</div><div><b>00+</b>Ceremonies</div><div><b>00+</b>Couples</div><div><b>00+</b>Published stories</div></div>
+    <div class="pillars"><span class="kicker">Core pillars</span><h2>What our craft stands on.</h2><div>
+      <article><i>01</i><h3>Honest Moments</h3><p>No forced posing. We look for quiet glances, sudden laughter and the gentle touch nobody planned.</p><small>Our promise</small></article>
+      <article><i>02</i><h3>Careful Composition</h3><p>Every frame is built with intention, letting light, space and your surroundings hold the two of you.</p><small>Our promise</small></article>
+      <article><i>03</i><h3>Made to Last</h3><p>Calm, true-to-life colour, so your photographs still feel right many years from now.</p><small>Our promise</small></article>
+    </div></div></section>
+  <section class="view" id="contact"><div class="contact">
+    <header><span class="kicker">Inquiries &amp; bookings</span><h2>Let’s keep<br><em>your next chapter</em>.</h2></header>
+    <aside><h3>One Golden Day</h3><p>We take a limited number of bookings each season, so every story gets our full attention.</p><hr><a href="mailto:hello@example.com">hello@example.com</a><a href="tel:+94000000000">+94 00 000 0000</a><p>Replies within 24–48 hours</p><hr><p><small>2027 calendar: now taking date requests.</small></p></aside>
+    <form id="ask">
+      <fieldset class="wide"><legend>1. Celebration type</legend><label><input type="radio" name="type" value="Wedding" checked><span>Wedding</span></label><label><input type="radio" name="type" value="Engagement"><span>Engagement</span></label><label><input type="radio" name="type" value="Both / multiple events"><span>Both / multiple events</span></label></fieldset>
+      <label>Your full name *<input name="Name" required autocomplete="name" placeholder="e.g. Nimali and Kasun"></label>
+      <label>Email address *<input name="Email" type="email" required autocomplete="email" placeholder="e.g. you@email.com"></label>
+      <label>Wedding date *<input name="Date" required placeholder="e.g. 14 June 2027"></label>
+      <label>Venue location *<input name="Venue" required placeholder="e.g. Galle"></label>
+      <label class="wide">Estimated guest count (optional)<input name="Guests" placeholder="e.g. 150"></label>
+      <label class="wide">Your vision and priorities<textarea name="Vision" rows="4" placeholder="The feeling and the moments you want kept"></textarea></label>
+      <button type="button" class="btn wide" id="send">SEND INQUIRY</button>
+      <p class="wide" id="sent" aria-live="polite"></p>
+    </form>
+    <div class="map"><h3>Find us</h3><div class="frame"><iframe id="gmap" title="Studio location map" loading="lazy"></iframe></div><a id="maplink" target="_blank" rel="noopener">Open in Google Maps →</a></div></div></section>
+</main>
+<script>
+// Oyage photos methanata: ["1.jpg","2.jpg", ...]
+const PHOTOS = [];
+const art = i => "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop stop-color="hsl(218 45% ${12+i*7%14}%)"/><stop offset="1" stop-color="hsl(214 55% ${45+i*11%25}%)"/></linearGradient></defs><rect width="300" height="400" fill="url(#s)"/><circle cx="${90+i*47%130}" cy="${150+i*31%80}" r="40" fill="#dbe8ff"/><path d="M0 300Q90 ${220+i*23%60} 170 290T300 270V400H0Z" fill="#070b14"/></svg>`);
+const src = i => PHOTOS.length ? PHOTOS[i % PHOTOS.length] : art(i);
+const img = (i, alt) => `<img src="${src(i)}" alt="${alt}">`;
+document.querySelectorAll(".col").forEach((c,n) => { const set = [0,1,2,3].map(i => img(i + n*4, "")).join(""); c.innerHTML = set + set; });
+// gallery categories
+const CATS = ["Weddings","Pre-shoots","Homecomings","Events"];
+function show(cat){
+  document.querySelector(".grid").innerHTML = CATS.flatMap((c,n) => cat === "All" || cat === c ? [0,1,2,3].map(i => `<figure>${img(n*4+i, c + " photo " + (i+1))}<figcaption>${c}</figcaption></figure>`) : []).join("");
+  document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-pressed", b.textContent === cat));
+}
+["All", ...CATS].forEach(c => {
+  const b = document.createElement("button");
+  b.textContent = c; b.onclick = () => show(c);
+  document.querySelector(".tabs").append(b);
+});
+show("All");
+function route(){
+  const id = ["home","gallery","about","contact"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === id));
+  document.querySelectorAll("nav ul a").forEach(a => a.hash === "#" + id ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
+  scrollTo(0,0);
+}
+addEventListener("hashchange", route); route();
+// dot and ring cursor on the whole site
+if (matchMedia("(pointer: fine)").matches) {
+  const dot = document.createElement("i"), ring = document.createElement("i");
+  dot.className = "cur dot"; ring.className = "cur ring"; document.body.append(dot, ring);
+  document.documentElement.classList.add("nocursor");
+  addEventListener("pointermove", e => {
+    [dot, ring].forEach(c => { c.style.opacity = 1; c.style.left = e.clientX + "px"; c.style.top = e.clientY + "px"; });
+    ring.classList.toggle("big", !!e.target.closest("a,button"));
+  });
+  document.documentElement.addEventListener("pointerleave", () => dot.style.opacity = ring.style.opacity = 0);
+}
+// words arrive slowly, one by one
+const quote = document.querySelector(".phil blockquote");
+quote.innerHTML = quote.textContent.split(" ").map((w,i) => `<b style="transition-delay:${i * .035}s">${w}</b>`).join(" ");
+new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("seen", e.isIntersecting)), {threshold:.55}).observe(document.querySelector(".phil"));
+// menu button on small screens
+const burger = document.getElementById("burger"), nav = burger.closest("nav");
+function setMenu(open){ nav.classList.toggle("open", open); burger.setAttribute("aria-expanded", open); }
+burger.onclick = () => setMenu(!nav.classList.contains("open"));
+nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+addEventListener("resize", () => { if (innerWidth > 800) setMenu(false); });
+// focus chapters on home: title, gallery category, tagline, text
+[["The Wedding Story","Weddings","Your whole day, kept for a lifetime","Full day coverage of real emotion, family, rituals, portraits and the small moments in between."],
+ ["The Pre-shoot","Pre-shoots","Just the two of you, before it all","A relaxed session at a place that means something, with gentle direction and natural light."],
+ ["The Homecoming","Homecomings","A warm welcome, beautifully told","The colour, the arrivals and the celebration as both families come together."]].forEach(([title,cat,tag,text], i) => {
+  const a = document.createElement("article");
+  a.innerHTML = `${img(i*4+1, title)}<div><i>0${i+1}</i><h3>${title}</h3><span>${tag}</span><p>${text}</p><a href="#gallery">View collection</a></div>`;
+  a.querySelector("a").onclick = () => show(cat);
+  document.querySelector(".focus").append(a);
+  new IntersectionObserver(es => es.forEach(e => e.isIntersecting && a.classList.add("seen")), {threshold:.2}).observe(a);
+});
+// selected works
+document.querySelector(".works>div").innerHTML = [0,1,2,3,4,5].map(i => `<figure><img src="${src(i+6)}" alt="Selected work ${i+1}"><figcaption>0${i+1}</figcaption></figure>`).join("");
+
+// love notes slider. Sample text: replace with real couples' words
+const NOTES = [
+  ["Sample note: a couple's words about how calm and natural their wedding day felt with you.","Sample couple one"],
+  ["Sample note: a couple's words about the moment they first opened their gallery.","Sample couple two"],
+  ["Sample note: a couple's words about a photo their family will keep for years.","Sample couple three"]];
+const notes = document.querySelector(".notes");
+let at = 0, timer;
+function note(i){
+  at = i;
+  const q = notes.querySelector("blockquote"), c = notes.querySelector("cite");
+  q.textContent = "“" + NOTES[i][0] + "”"; c.textContent = NOTES[i][1];
+  [q, c].forEach(e => e.animate([{opacity:0, translate:"0 18px"},{opacity:1, translate:"0 0"}], 600));
+  notes.querySelectorAll(".dots button").forEach((b,n) => b.setAttribute("aria-current", n === i));
+  clearTimeout(timer); timer = setTimeout(() => note((at + 1) % NOTES.length), 4500);
+}
+NOTES.forEach((_, i) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.setAttribute("aria-label", "Note " + (i+1)); b.onclick = () => note(i);
+  notes.querySelector(".dots").append(b);
+});
+note(0);
+
+// the same footer on every page
+const foot = document.querySelector("#home footer");
+document.querySelectorAll(".view:not(#home)").forEach(v => v.append(foot.cloneNode(true)));
+document.querySelectorAll(".totop").forEach(b => b.onclick = () => b.closest(".view").scrollTo({top:0, behavior:"smooth"}));
+
+// Packages link: open home and glide to the packages
+function toPacks(){
+  if (location.hash !== "#packages") return;
+  document.querySelector(".packs").scrollIntoView({behavior:"smooth", block:"start"});
+  document.querySelectorAll("nav ul a").forEach(a => a.hash === "#packages" ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
+}
+addEventListener("hashchange", toPacks);
+document.querySelector('nav a[href="#packages"]').addEventListener("click", () => setTimeout(toPacks, 50));
+toPacks();
+
+// About photo: put your file name here, e.g. "me.jpg"
+const MY_PHOTO = "";
+document.getElementById("me").src = MY_PHOTO || "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#dbe8ff"/><stop offset="1" stop-color="#5d7fb5"/></linearGradient></defs><rect width="400" height="500" fill="url(#g)"/><g fill="#070b14"><circle cx="200" cy="150" r="58"/><path d="M90 500q0-260 110-260t110 260z"/><rect x="135" y="300" width="130" height="80" rx="12"/></g><circle cx="200" cy="340" r="28" fill="#1c2b4a" stroke="#7fb2ff" stroke-width="5"/></svg>');
+
+// inquiry form: opens the visitor's email app with the details filled in
+const EMAIL = "hello@example.com";
+const ask = document.getElementById("ask");
+ask.onsubmit = e => e.preventDefault();
+document.getElementById("send").onclick = () => {
+  if (!ask.reportValidity()) return;
+  const data = new FormData(ask);
+  const body = [...data].map(([k,v]) => `${k}: ${v}`).join("\n");
+  location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("Inquiry from " + data.get("Name"))}&body=${encodeURIComponent(body)}`;
+  document.getElementById("sent").textContent = `Your email app should open now. If it does not, write to ${EMAIL}.`;
+};
+
+// map: put your studio address here
+const PLACE = "Colombo, Sri Lanka";
+document.getElementById("gmap").src = `https://www.google.com/maps?q=${encodeURIComponent(PLACE)}&output=embed`;
+document.getElementById("maplink").href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PLACE)}`;
+
+// same word-by-word reveal for all text
+function revealText(){
+  const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("seen", e.isIntersecting)), {threshold:.2});
+  document.querySelectorAll(".contact .kicker,.contact h2,.contact h2 em,.pillars>.kicker,.pillars h2,.about p,.about strong,.about h2 em,.about .kicker,.packs>.kicker,.packs h2,.cta h2,.cta p,.works h2,.works .kicker,.hero h1,.hero p,.hero .kicker,.focus .kicker,.focus h2,.focus h3,.focus article span,.focus p,.view h2,.narrow p").forEach(el => {
+    let n = 0;
+    [...el.childNodes].filter(c => c.nodeType === 3).forEach(node => {
+      const frag = document.createDocumentFragment();
+      node.textContent.split(/(\s+)/).forEach(part => {
+        if (!part.trim()) return frag.append(part);
+        const b = document.createElement("b");
+        b.className = "w"; b.textContent = part; b.style.transitionDelay = n++ * .035 + "s";
+        frag.append(b);
+      });
+      node.replaceWith(frag);
+    });
+    el.classList.add("split");
+    io.observe(el);
+  });
+}
+const intro = document.getElementById("cam");
+if (intro) {
+  document.documentElement.classList.add("waiting");
+  const removeIntro = intro.remove.bind(intro);
+  intro.remove = () => { removeIntro(); document.documentElement.classList.remove("waiting"); revealText(); };
+} else revealText();
+</script>
+</body>
+</html>
